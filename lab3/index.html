@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2048: мем эдишн</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ИГРА, КОТОРАЯ ШАРИТ ЗА МЕМЫ</p>
+        <h1>2048<span class="title-dot">.</span></h1>
+        <p class="subtitle">Собери мем года. Сохрани легенду.</p>
+      </div>
+      <div class="scores">
+        <div class="score-card"><span>СЧЁТ</span><strong id="score">0</strong></div>
+        <div class="score-card best"><span>ЛУЧШИЙ</span><strong id="best">0</strong></div>
+      </div>
+    </header>
+
+    <section class="game-layout" aria-label="Игра 2048">
+      <div class="game-column">
+        <div class="board-wrap">
+          <div class="board" id="board" role="grid" aria-label="Игровое поле 4 на 4">
+            <div class="cells" id="cells"></div>
+            <div class="tiles" id="tiles"></div>
+          </div>
+          <div class="game-over" id="game-over" hidden>
+            <div class="game-over-card">
+              <span class="over-icon">✦</span>
+              <h2>Ходы закончились</h2>
+              <p id="over-message">Этот забег стал историей. Запиши результат в таблицу лидеров.</p>
+              <form id="record-form" class="record-form">
+                <label for="player-name">ТВОЁ ИМЯ</label>
+                <input id="player-name" type="text" maxlength="24" required placeholder="Как тебя запомнить?" autocomplete="nickname">
+                <button class="button primary" type="submit">Сохранить результат</button>
+              </form>
+              <button id="over-restart" class="button light" type="button">Начать заново</button>
+            </div>
+          </div>
+        </div>
+        <div class="mobile-controls" id="mobile-controls" aria-label="Управление игрой">
+          <button type="button" class="direction up" data-direction="up" aria-label="Вверх">↑</button>
+          <button type="button" class="direction left" data-direction="left" aria-label="Влево">←</button>
+          <button type="button" class="direction down" data-direction="down" aria-label="Вниз">↓</button>
+          <button type="button" class="direction right" data-direction="right" aria-label="Вправо">→</button>
+        </div>
+        <p class="control-hint">На компьютере — стрелки клавиатуры. На телефоне — кнопки под полем.</p>
+      </div>
+
+      <aside class="sidebar">
+        <div class="panel action-panel">
+          <p class="panel-kicker">ТВОЙ ЗАБЕГ</p>
+          <h2>Ещё один ход?</h2>
+          <p>Одинаковые плитки сливаются. Чем больше число, тем мощнее мем.</p>
+          <div class="actions">
+            <button id="undo" class="button light" type="button">↶ Отмена хода</button>
+            <button id="restart" class="button dark" type="button">Новая игра</button>
+          </div>
+        </div>
+        <div class="panel legend-panel">
+          <p class="panel-kicker">МЕМОЛОГИЯ</p>
+          <h2>Эволюция вайба</h2>
+          <p>На плитках — мемные звания. Число в углу показывает настоящий номинал.</p>
+          <div class="legend" id="legend"></div>
+        </div>
+        <button id="show-leaders" class="leader-link" type="button">🏆 Таблица лидеров <span>↗</span></button>
+      </aside>
+    </section>
+    <p id="storage-warning" class="storage-warning" role="alert" hidden>Не удалось сохранить данные в браузере.</p>
+  </main>
+
+  <div class="modal" id="leader-modal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="leader-title">
+      <div class="modal-heading"><div><p class="panel-kicker">ЗАЛ СЛАВЫ</p><h2 id="leader-title">Топ‑10 легенд</h2></div><button id="close-leaders" class="close-button" type="button" aria-label="Закрыть">×</button></div>
+      <div class="table-wrap"><table><thead><tr><th>МЕСТО</th><th>ИМЯ</th><th>ОЧКИ</th><th>ДАТА</th></tr></thead><tbody id="leader-list"></tbody></table></div>
+      <p class="empty-leaders" id="empty-leaders">Пока здесь пусто. Первый рекорд может быть твоим.</p>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
